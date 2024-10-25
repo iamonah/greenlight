@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"expvar"
 	"flag"
+	"fmt"
 	"os"
 	"runtime"
 	"strings"
@@ -15,9 +16,12 @@ import (
 	"github.com/onahvictor/greenlightapi/internal/data"
 	"github.com/onahvictor/greenlightapi/internal/jsonlog"
 	"github.com/onahvictor/greenlightapi/internal/mailer"
+	"github.com/onahvictor/greenlightapi/internal/vcs"
 )
 
-const version = "1.0.0"
+var (
+	version = vcs.Version()
+)
 
 type config struct {
 	port int
@@ -78,7 +82,14 @@ func main() {
 		config.cors.trustedOrigins = strings.Fields(val)
 		return nil
 	})
+
+	displayVersion := flag.Bool("version", false, "Display version")
 	flag.Parse()
+
+	if *displayVersion {
+		fmt.Printf("Version:\t%s\n", version)
+		os.Exit(0)
+	}
 
 	logger := jsonlog.New(os.Stdout, jsonlog.LevelInfo)
 
