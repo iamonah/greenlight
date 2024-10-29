@@ -196,7 +196,7 @@ func (d *UserStore) Update(user *User) error {
 	return nil
 }
 
-//getting user assocaited with token and ensuring that the token is still valid ##expiry time
+// getting user assocaited with token and ensuring that the token is still valid ##expiry time
 func (d *UserStore) GetForToken(tokenScope, plainText string) (*User, error) {
 	tokenHash := sha256.Sum256([]byte(plainText))
 

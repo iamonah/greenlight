@@ -23,9 +23,9 @@ func Version() string {
 		}
 	}
 
-	if modified{
+	if modified {
 		return fmt.Sprintf("%s-dirty", revision)
 	}
-	
+
 	return revision
 }

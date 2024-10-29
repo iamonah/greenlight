@@ -54,7 +54,7 @@ func (app *application) creatMovieHandler(w http.ResponseWriter, r *http.Request
 	}
 }
 
-//showMovie
+// showMovie
 func (app *application) showMovieHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := readIDParam(r)
 	if err != nil {
