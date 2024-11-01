@@ -25,6 +25,9 @@ func (app *application) routes() http.Handler {
 	mux.HandlerFunc(http.MethodPost, "/v1/tokens/authentication", app.createAuthenticationTokenHandler)
 	//metrics
 	mux.Handler(http.MethodGet, "/debug/vars", expvar.Handler())
+	//password
+	mux.HandlerFunc(http.MethodPost, "/v1/tokens/password-reset", app.createPasswordResetTokenHandler)
+	mux.HandlerFunc(http.MethodPut, "/v1/users/password", app.updateUserPassword)
 
 	return app.metrics(app.recoverPanic(app.enableCors(app.rateLimit(app.authenticate(mux)))))
 }

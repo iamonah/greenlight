@@ -13,6 +13,7 @@ import (
 
 const ScopeActivation = "activation"
 const ScopeAuthentication = "authentication"
+const ScopePasswordReset = "password-reset"
 
 type Token struct {
 	Plaintext string    `json:"token"`
