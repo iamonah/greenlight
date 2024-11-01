@@ -203,3 +203,61 @@ func (app *application) createAuthenticationTokenHandler(w http.ResponseWriter, 
 	}
 
 }
+
+func (app *application) createActivationToken(w http.ResponseWriter, r *http.Request) {
+	var Email struct {
+		Address string `json:"email"`
+	}
+
+	err := readJSON(w, r, &Email)
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	v := validator.New()
+	if data.ValidateEmail(v, Email.Address); !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+	}
+
+	user, err := app.store.User.GetByEmail(Email.Address)
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			v.AddError("email", "no matching email address found")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	token, err := data.NewToken(int64(user.ID), 3*24*time.Hour, data.ScopeActivation)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.store.Token.Insert(token)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	app.recoverBackground(func() {
+		msg := map[string]string{
+			"activationToken": token.Plaintext,
+		}
+		err = app.mailer.Send(user.Email, "token_activation.html", msg)
+		if err != nil {
+			app.logger.PrintError(err, nil)
+		}
+	})
+	
+	msg := Envelope{"message": "an email will be sent to you containing activation instructions"	}
+	err = writeJSON(w, http.StatusAccepted, msg, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+
+}

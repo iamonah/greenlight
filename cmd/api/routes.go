@@ -23,6 +23,7 @@ func (app *application) routes() http.Handler {
 	mux.HandlerFunc(http.MethodPost, "/v1/users", app.registerUserHandler)
 	mux.HandlerFunc(http.MethodPut, "/v1/users/activated", app.activateUserHandler)
 	mux.HandlerFunc(http.MethodPost, "/v1/tokens/authentication", app.createAuthenticationTokenHandler)
+	mux.HandlerFunc(http.MethodPost, "/v1/tokens/activation", app.createActivationToken)
 	//metrics
 	mux.Handler(http.MethodGet, "/debug/vars", expvar.Handler())
 	//password
