@@ -183,7 +183,6 @@ func (app *application) listMovieHandler(w http.ResponseWriter, r *http.Request)
 
 	v := validator.New()
 	qs := r.URL.Query()
-	fmt.Printf("%#v\n", qs)
 
 	//localhost:4000/v1/movies?title=godfather&genres=crime,drama&page=1&page_size=5&sort=-year
 	input.Title = readString(qs, "title", "")
