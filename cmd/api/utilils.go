@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/iamonah/greenlightapi/internal/validator"
 	"github.com/julienschmidt/httprouter"
-	"github.com/onahvictor/greenlightapi/internal/validator"
 )
 
 //	type Error struct {

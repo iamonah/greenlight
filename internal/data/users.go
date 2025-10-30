@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/validator"
 	"golang.org/x/crypto/bcrypt"
 )
 

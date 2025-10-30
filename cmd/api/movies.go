@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/onahvictor/greenlightapi/internal/data"
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/data"
+	"github.com/iamonah/greenlightapi/internal/validator"
 )
 
 type Envelope map[string]any

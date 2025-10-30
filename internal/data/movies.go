@@ -8,8 +8,8 @@ import (
 
 	"time"
 
+	"github.com/iamonah/greenlightapi/internal/validator"
 	"github.com/lib/pq"
-	"github.com/onahvictor/greenlightapi/internal/validator"
 )
 
 type Movie struct {

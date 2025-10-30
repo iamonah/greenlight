@@ -1,6 +1,6 @@
 package mock
 
-import "github.com/onahvictor/greenlightapi/internal/data"
+import "github.com/iamonah/greenlightapi/internal/data"
 
 type MockMovieModel struct{}
 

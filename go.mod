@@ -1,4 +1,4 @@
-module github.com/onahvictor/greenlightapi
+module github.com/iamonah/greenlightapi
 
 go 1.22.2
 

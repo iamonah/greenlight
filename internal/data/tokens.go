@@ -8,7 +8,7 @@ import (
 	"encoding/base32"
 	"time"
 
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/validator"
 )
 
 const ScopeActivation = "activation"

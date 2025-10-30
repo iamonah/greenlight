@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/validator"
 )
 
 type Metadata struct {

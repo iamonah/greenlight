@@ -12,11 +12,11 @@ import (
 	"sync"
 	"time"
 
+	"github.com/iamonah/greenlightapi/internal/data"
+	"github.com/iamonah/greenlightapi/internal/jsonlog"
+	"github.com/iamonah/greenlightapi/internal/mailer"
+	"github.com/iamonah/greenlightapi/internal/vcs"
 	_ "github.com/lib/pq"
-	"github.com/onahvictor/greenlightapi/internal/data"
-	"github.com/onahvictor/greenlightapi/internal/jsonlog"
-	"github.com/onahvictor/greenlightapi/internal/mailer"
-	"github.com/onahvictor/greenlightapi/internal/vcs"
 )
 
 var (

@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/onahvictor/greenlightapi/internal/data"
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/data"
+	"github.com/iamonah/greenlightapi/internal/validator"
 )
 
 func (app *application) createPasswordResetTokenHandler(w http.ResponseWriter, r *http.Request) {

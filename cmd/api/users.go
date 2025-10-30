@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/onahvictor/greenlightapi/internal/data"
-	"github.com/onahvictor/greenlightapi/internal/validator"
+	"github.com/iamonah/greenlightapi/internal/data"
+	"github.com/iamonah/greenlightapi/internal/validator"
 )
 
 // signup/register account
@@ -253,8 +253,8 @@ func (app *application) createActivationToken(w http.ResponseWriter, r *http.Req
 			app.logger.PrintError(err, nil)
 		}
 	})
-	
-	msg := Envelope{"message": "an email will be sent to you containing activation instructions"	}
+
+	msg := Envelope{"message": "an email will be sent to you containing activation instructions"}
 	err = writeJSON(w, http.StatusAccepted, msg, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
